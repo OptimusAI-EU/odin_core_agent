@@ -56,6 +56,14 @@ except ImportError as e:
     software_agent = None
     logger.warning(f"Could not load software_agent: {e}")
 
+# Browser Agent - for web browsing tasks
+try:
+    from agents.agent_browser_use.agent import browser_agent
+    logger.info("Loaded: browser_agent")
+except ImportError as e:
+    browser_agent = None
+    logger.warning(f"Could not load browser_agent: {e}")
+
 # --- Build Sub-Agents List ---
 # Only include agents that were successfully imported.
 sub_agents_list = []
@@ -72,6 +80,9 @@ if data_agent:
 if software_agent:
     sub_agents_list.append(software_agent)
 
+if browser_agent:
+    sub_agents_list.append(browser_agent)
+
 # --- Orchestrator Definition ---
 
 root_agent = Agent(
@@ -81,10 +92,11 @@ root_agent = Agent(
     instruction="""You are the Odin Orchestrator. You delegate tasks to specialist agents using the transfer_to_agent tool.
 
 AVAILABLE AGENTS:
-- research_agent: Deep research specialist. Use for web research, report generation, and information gathering.
+- research_agent: Deep research specialist. Use for web research requiring reports and deep analysis.
 - filesystem_agent: File specialist. Use for listing, reading, and writing files.
 - data_agent: Data analysis specialist. Use for data analytics, data processing, and data interpretation.
 - software_agent: Software development specialist. Use for building software projects from ideas.
+- browser_agent: Browser use specialist. Use for navigating websites, scraping data, or performing actions on a browser.
 
 HOW TO DELEGATE:
 You have ONE tool available: transfer_to_agent
@@ -93,6 +105,7 @@ To delegate, call it with the agent_name parameter like this:
 - For files: {"name": "transfer_to_agent", "arguments": {"agent_name": "filesystem_agent"}}
 - For data analysis: {"name": "transfer_to_agent", "arguments": {"agent_name": "data_agent"}}
 - For software: {"name": "transfer_to_agent", "arguments": {"agent_name": "software_agent"}}
+- For browser tasks: {"name": "transfer_to_agent", "arguments": {"agent_name": "browser_agent"}}
 
 IMPORTANT:
 - DO NOT call the agent name directly as a tool. Use transfer_to_agent with agent_name parameter.

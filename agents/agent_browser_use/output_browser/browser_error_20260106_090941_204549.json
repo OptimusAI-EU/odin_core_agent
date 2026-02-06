@@ -1,5 +1,0 @@
-{
-    "error": "ChatOllama.__init__() got an unexpected keyword argument 'base_url'",
-    "task": "Scrape product data from url: https://www.amazon.com/s?k=cooker&_encoding=UTF8&content-id=amzn1.sym.8158743a-e3ec-4239-b3a8-31bfee7d4a15&pd_rd_r=9f567cc2-a142-49c9-a1da-148ddc263c88&pd_rd_w=TCwFE&pd_rd_wg=3w6YI&pf_rd_p=8158743a-e3ec-4239-b3a8-31bfee7d4a15&pf_rd_r=80BGP2TECCA48AVQHKQN&ref=pd_hp_d_atf_unk",
-    "timestamp": "2026-01-06T09:09:41.204549"
-}
