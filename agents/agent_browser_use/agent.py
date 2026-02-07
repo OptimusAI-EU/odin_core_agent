@@ -88,7 +88,7 @@ async def execute_browseruse(task):
         task=task,
         browser=get_browser(),
         llm=llm,
-        vision=True    
+        vision=False    
     )
     await agent.run()
 

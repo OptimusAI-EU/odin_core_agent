@@ -1,3 +1,25 @@
-version https://git-lfs.github.com/spec/v1
-oid sha256:84de34c8e2c55dfab44ebada984be222e8ec028b97c23e2ede02b1cc5487d7b2
-size 391
+# Environment files
+.env
+**/.env
+
+# Agents
+agents/agent_*
+odin_orchestrator/
+
+# Config files
+agents/agent_data_interpreter/config2.yaml
+agents/agent_software_company/config2.yaml
+
+# Directories and logs
+MetaGPT/
+logs/
+workspace/
+output/
+outputs/
+output_browser/
+metagpt/
+
+# Python / build
+__pycache__/
+_pycache_
+*.egg-info/
